@@ -525,6 +525,7 @@ h1{cursor:pointer}
       <input id="cheatIn" type="text" autocomplete="off" placeholder="輸入秘咒">
       <button class="btn" type="button" id="cheatGo">念咒</button>
       <span style="flex:1"></span>
+      <button class="btn" type="button" id="moveSave">匯出／匯入存檔</button>
       <button class="btn danger" type="button" id="reset">全部重來</button>
     </div>
     <div class="desc" id="mMsg"></div>
@@ -534,6 +535,7 @@ h1{cursor:pointer}
 <div class="modal" id="pop" hidden><div class="mbox pbox" role="dialog" aria-modal="true"><div id="popBody" style="display:flex;flex-direction:column;gap:10px"></div><div class="more-row"><button class="btn" type="button" id="popClose">關閉</button></div></div></div>
 <div class="toast" id="toast" hidden></div>
 
+<script src="save-transfer.js"></script>
 <script>
 (function(){
 "use strict";
@@ -682,6 +684,8 @@ if(save.rver!==2){
   if(save.player){save.player.realm=M(save.player.realm||0);const c=save.player.car;if(c){(c.inner||[]).forEach(d=>d.realm=M(d.realm||0));(c.members||[]).forEach(d=>d.realm=M(d.realm||0));}if(save.player.dl)save.player.dl.realm=M(save.player.dl.realm||0);}
   (save.history||[]).forEach(h=>h.realm=M(h.realm||0));if(save.st&&save.st.maxRealm)save.st.maxRealm=M(save.st.maxRealm);save.rver=2;
 }
+function moveSave(){openSaveTransfer({id:'dan',name:'煉丹',keys:[KEY],flush:persist,check:(k,s)=>!!s.player&&typeof s.player==='object'&&Array.isArray(s.codex)&&Array.isArray(s.ach)});}
+$('moveSave').onclick=moveSave;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
 const P=()=>save.player;
 // 舊存檔冇開局揀身份：當佢係中等資質散修
